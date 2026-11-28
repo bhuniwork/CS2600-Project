@@ -6,6 +6,7 @@
 
 bool initializeAudio(void);
 void shutdownAudio(void);
+void playAudio(const char *filename);
 
 
 //Method Headers
