@@ -95,7 +95,7 @@ static bool handleFightInput(char key, player *player, Enemy *enemy) {
 
        if(!isPlayerAlive(player)) {
 	       printf("You have been slained! Game over.\n");
-           playAudio("SoundClips/music_box_defeated.wav");
+           
 	       return true;
 	}
 
@@ -105,7 +105,7 @@ static bool handleFightInput(char key, player *player, Enemy *enemy) {
 
        if(!isPlayerAlive(player)) {
 	       printf("\nYou were defeated. Game over. \n");
-           playAudio("SoundClips/music_box_defeated.wav");
+           
 	       return true;
 	 }
 
@@ -135,7 +135,7 @@ int main()
     bool gameOver = false;
     
     
-    while (!gameOver && scanf(" %c", &key) == 1 && key !='Q') {
+    while (scanf(" %c", &key) == 1 && key !='Q') {
           if(!fightingEnemy) {
 		  playerControl(key, &p1);   //If player is not engaged in battle, then the player interacts with program so they can move around the dungeon
 		  if(fightingEnemy) {
@@ -148,10 +148,13 @@ int main()
 
 	  if(!gameOver) {
 		printDungeon();  //If the player is victorous in the battle, the program will reprint the dungeon.
-	   }
+	   } else{
+        printf("Enter Q to quit.\n");  //If the player is defeated, the program will print out a game over message and prompt the user to quit the game.
+        playAudio("SoundClips/music_box_defeated.wav");
+       }
     }
     
-    //Stops game audio, put everything else above this line
-    shutdownAudio();
+    // //Stops game audio, put everything else above this line
+    // shutdownAudio();
     return 0;
 }
