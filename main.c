@@ -67,6 +67,7 @@ static bool handleFightInput(char key, player *player, Enemy *enemy) {
 
 	if(key=='1') {
 		result = playerAttack(player, enemy);
+        playAudio("SoundClips/sword_clash_2.wav");
 	} else if(key =='2') {
 		int slot = chooseItemsSlot(player);       
 	     if(slot < 0) {
@@ -74,13 +75,16 @@ static bool handleFightInput(char key, player *player, Enemy *enemy) {
 		     return false;
 	}
 	result = playerUseItem(player, slot);
+    playAudio("SoundClips/munching_food.wav");
       } else {
 	  printf("\nChoose 1 (Attack) or 2 (Use Item).\n");
+      playAudio("SoundClips/cancel.wav");
 	  return false;
      }
 
        if(result == ACTION_ENEMY_DEFEATED) {
 	       printf("\nYou have won the battle!\n");
+           playAudio("SoundClips/music_box_positive_long.wav");
 	       fightingEnemy = false;
 	       return false;
 	}
@@ -91,6 +95,7 @@ static bool handleFightInput(char key, player *player, Enemy *enemy) {
 
        if(!isPlayerAlive(player)) {
 	       printf("You have been slained! Game over.\n");
+           playAudio("SoundClips/music_box_defeated.wav");
 	       return true;
 	}
 
@@ -100,6 +105,7 @@ static bool handleFightInput(char key, player *player, Enemy *enemy) {
 
        if(!isPlayerAlive(player)) {
 	       printf("\nYou were defeated. Game over. \n");
+           playAudio("SoundClips/music_box_defeated.wav");
 	       return true;
 	 }
 
