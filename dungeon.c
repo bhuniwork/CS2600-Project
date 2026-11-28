@@ -36,6 +36,12 @@ bool initializeAudio(void) {
   return audioReady;
 }
 
+void playAudio(const char *filename) {
+    if (audioReady) {
+        ma_engine_play_sound(&engine, filename, NULL);
+    }
+}
+
 void printAsciiArt(char *filename) {
     FILE *file = fopen(filename, "r");
     if (file == NULL) {
@@ -74,7 +80,7 @@ int positionY(void){
 
 void initializeDungeon(void){
         //play game start sound effect
-        ma_engine_play_sound(&engine, "SoundClips/stone_push_medium.wav", NULL);
+        playAudio("SoundClips/stone_push_medium.wav");
         // The Grid itself with assets
         char blank_space = '.';
         char wall = '#';
@@ -213,13 +219,13 @@ void playerControl(char key, player *p1){
          //Play sound effect for item collection
         if (dungeon_platform[tempRow][tempCol] == '$'){
             //player collects and item
-            ma_engine_play_sound(&engine, "SoundClips/coin_collect.wav", NULL);
+            playAudio("SoundClips/coin_collect.wav");
             Items item = getRandomItem();
             printf("\n!!Collected an item: %s!!\n", item.name);
             addPlayerItem(p1, item);
         } else if (dungeon_platform[tempRow][tempCol] == 'e'){
             //player encounters an enemy
-            ma_engine_play_sound(&engine, "SoundClips/weapon_pick_up.wav", NULL);
+            playAudio("SoundClips/weapon_pick_up.wav");
             printf("\n!!Encountered an enemy!!\n");
             fightingEnemy = true;
             Enemy grunt = {.name = "James", .health = 0, .damage = 4, .type="Grunt"};
@@ -228,13 +234,13 @@ void playerControl(char key, player *p1){
         } else {
             //play movement sound effect different for direction
             if(key == 'W' || key == 'w'){
-                ma_engine_play_sound(&engine, "SoundClips/foley_footstep_vinyl_4.wav", NULL);
+                playAudio("SoundClips/foley_footstep_vinyl_4.wav");
             } else if (key == 'A' || key == 'a'){
-                ma_engine_play_sound(&engine, "SoundClips/foley_footstep_vinyl_3.wav", NULL);
+                playAudio("SoundClips/foley_footstep_vinyl_3.wav");
             } else if (key == 'S' || key == 's'){
-                ma_engine_play_sound(&engine, "SoundClips/foley_footstep_vinyl_4.wav", NULL);
+                playAudio("SoundClips/foley_footstep_vinyl_4.wav");
             } else if (key == 'D' || key == 'd'){
-                ma_engine_play_sound(&engine, "SoundClips/foley_footstep_vinyl_3.wav", NULL);
+                playAudio("SoundClips/foley_footstep_vinyl_3.wav");
             }
            
         }
@@ -247,7 +253,7 @@ void playerControl(char key, player *p1){
 
     } else if (dungeon_platform[tempRow][tempCol] == '#'){
         
-        ma_engine_play_sound(&engine, "SoundClips/cancel.wav", NULL);
+        playAudio("SoundClips/cancel.wav");
         printf("\n!!Hit a wall!!\n");
         
     }
@@ -260,6 +266,7 @@ void UIGameStart(void){
     printf("Instructions:\n");
     printf("Use W A S D keys to move your character through the dungeon (Marked by P)\n");
     printf("Collect items($) and avoid enemies (e).\n");
+    printf("Find the exit of the dungeon to win.\n");
     printf("Press Q to quit the game at any time.\n");
     printf("Good luck and have fun!\n");
     printf("Enter S to start the game...\n");
