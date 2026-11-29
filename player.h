@@ -4,6 +4,7 @@
 #define MAX_ITEMS 100
 #include "Items.h"
 #include "enemy.h"
+#include "Items.h"
 
 //Defines who turn it is
 typedef enum {
