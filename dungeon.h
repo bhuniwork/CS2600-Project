@@ -3,9 +3,11 @@
 
 #include <stdbool.h>
 #include "player.h"
+#include "enemy.h"
 
 bool initializeAudio(void);
 void shutdownAudio(void);
+bool playSound(const char *filename);
 
 
 //Method Headers
@@ -13,8 +15,8 @@ void shutdownAudio(void);
 int positionX(void); //- returns a random position X
 int positionY(void); //- returns a random position Y
 void initializeDungeon(void); //- returns a 2D array of blank spaces and a border
-void printDungeon(void); //- returns a dungeon with randomized item, walls, enemies, and centered player
-void printAsciiArt(char *filename); //- returns an ascii art of enemy
+void printDungeon(const Enemy *enemy); //- returns a dungeon with randomized item, walls, enemies, and centered player
+void printAsciiArt(const char *filename); //- returns an ascii art of enemy
 void playerControl(char key, player *p); //- method determines player movement, where movement is represented by "WASD" and returns a dungeon with that new movement modification. Key represents WASD
 void UIGameStart(void); //- returns a UI for the game start, with instructions and a title  
 

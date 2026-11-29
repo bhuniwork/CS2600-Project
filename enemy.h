@@ -9,6 +9,8 @@ typedef struct {
 	int maxHealth; //Measures how much damage an enemy caan deal to playeer
 	int damage; //Enemy damage amount
 	char *type;
+	const char *spawnSound; // enemy sound!
+	const char *asciiArt;
 }Enemy;
 
 typedef struct {
