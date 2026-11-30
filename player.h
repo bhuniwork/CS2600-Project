@@ -24,7 +24,8 @@ typedef struct player {
     int  playerHealth;
     int  playerDamage;
     int index;
-    int healingBuff;
+    float healingBuff;
+	int healingBuffType;
     int healingBuffTurns;
     Items playerWeapon;
     Items playerItems[MAX_ITEMS];

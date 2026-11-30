@@ -28,6 +28,7 @@ void playerDefaultConfiguration(player* player) {
 	player->playerHealth = 50;
 	player->index=0;
 	player->healingBuff = 0;
+	player->healingBuffType = BUFF_ADDITIVE;
 	player->healingBuffTurns = 0;
 	player->playerDamage = 30;
 	player->playerWeapon = placeholderWeapon;
@@ -156,7 +157,7 @@ void endPlayerTurn(player* player) {
 	if(player->healingBuffTurns > 0) {
 		player->healingBuffTurns--;
 		if(player->healingBuffTurns == 0) {
-			player->healingBuff = 0;
+			player->healingBuff = BUFF_ADDITIVE;
 		}
 	}
 }
@@ -212,16 +213,28 @@ ActionResult playerUseItem(player* player, int slot) {
 
 	Items *item = &player->playerItems[slot];
 	int amount = item->healingItem.healingAmount;
+
 	if(amount == 0 && item->buffingItem.healingBuff > 0 &&
-	   item->buffingItem.damageBuff == 0 && item->buffingItem.duration > 0) {
-		int buffAmount = item->buffingItem.healingBuff;
+	    item->buffingItem.damageBuff == 0 && item->buffingItem.duration > 0) {
+		float buffAmount = item->buffingItem.healingBuff;
+		int buffType = item->buffingItem.buffType;
 		int duration = item->buffingItem.duration;
-		printf("You used %s. Healing is increased by %d for %d turns.\n",
-		       item->name, buffAmount, duration);
+
+		if (buffType == BUFF_MULTIPLICATIVE)
+		{
+			printf("You used %s. Healing is multiplied by x%.2f for %d turns.\n",
+				item->name, buffAmount, duration);
+		} else
+		{
+			printf("You used %s. Healing is increased by %d for %d turns.\n",
+				item->name, (int)buffAmount, duration);
+		}
+
 		player->playerItems[slot] = placeholderItem;
 		displayPlayerStatus(player);
 		endPlayerTurn(player);
 		player->healingBuff = buffAmount;
+		player->healingBuffType = buffType;
 		player->healingBuffTurns = duration;
 		return ACTION_DONE;
 	}
@@ -233,7 +246,12 @@ ActionResult playerUseItem(player* player, int slot) {
 
 	int effectiveAmount = amount;
 	if(amount > 0 && player->healingBuffTurns > 0) {
-		effectiveAmount += player->healingBuff;
+		if (player->healingBuffType == BUFF_MULTIPLICATIVE)
+		{
+			effectiveAmount = (int)(amount * player->healingBuff + 0.5f);
+		} else {
+			effectiveAmount = amount + (int)player->healingBuff;
+		}
 	}
 
 	printf("You used %s. ", item->name);

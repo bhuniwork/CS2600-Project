@@ -3,6 +3,9 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#define BUFF_ADDITIVE        1
+#define BUFF_MULTIPLICATIVE  2
+
 // Weapon struct
 typedef struct
 {
@@ -18,7 +21,7 @@ typedef struct
 typedef struct
 {
     bool healOverTime;          // does this item heal over time? T/F
-    int healingAmount;        // flat healing amount, to be modified by buffs
+    int healingAmount;          // flat healing amount, to be modified by buffs
     int duration;               // in turns
 } HealingItem;
 
@@ -26,8 +29,8 @@ typedef struct
 typedef struct
 {
     int buffType;               // buff is additive or multiplicative
-    int damageBuff;           // damage buff by how much
-    int healingBuff;          // healing buff by how much
+    float damageBuff;           // damage buff by how much
+    float healingBuff;          // healing buff by how much
     int duration;               // in turns
 } BuffingItem;
 
