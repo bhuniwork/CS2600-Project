@@ -143,6 +143,6 @@ Items getRandomItem()
 
     if (choice == 2)
     {
-        getRandomWeapon();
+        return getRandomWeapon();
     }
 }

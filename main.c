@@ -18,9 +18,6 @@
 #include <stdlib.h>
 #include <time.h>
 
-//Stats of enemy. Please change the values if needed.
-#define ENEMY_HEALTH 60
-#define ENEMY_DAMAGE 8
 
 //Makes the enemy appear to the player, giving vital information such as its health, total health, enemy name and enemy type.
 static void spawnEnemy(Enemy *enemy) {
@@ -30,7 +27,7 @@ static void spawnEnemy(Enemy *enemy) {
             .spawnSound = "SoundClips/dffdv-monster-warrior-roar-195877.mp3",
             .health = 100, 
             .maxHealth = 100, 
-            .damage = 20, 
+            .damage = 10, 
             .type = "Grunt",
             .asciiArt = "AsciiGrapics/dragon.txt"
         }, 
@@ -39,7 +36,7 @@ static void spawnEnemy(Enemy *enemy) {
             .spawnSound = "SoundClips/jetsetjack-werewolf-howl-437495.mp3",
             .health = 100,
             .maxHealth = 100, 
-            .damage = 10, 
+            .damage = 10,
             .type = "Feral",
             .asciiArt = "AsciiGrapics/werewolf.txt"
         }

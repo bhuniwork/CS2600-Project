@@ -27,6 +27,8 @@ void fillPlayerItemsPlaceholderValues(player* player) {
 void playerDefaultConfiguration(player* player) {
 	player->playerHealth = 50;
 	player->index=0;
+	player->healingBuff = 0;
+	player->healingBuffTurns = 0;
 	player->playerDamage = 30;
 	player->playerWeapon = placeholderWeapon;
 	player->turnState = TURN_WAITING;
@@ -151,6 +153,12 @@ void startPlayerTurn(player* player) {
 //Ends player turn and makes player wait for next turn.
 void endPlayerTurn(player* player) {
 	player->turnState = TURN_WAITING;
+	if(player->healingBuffTurns > 0) {
+		player->healingBuffTurns--;
+		if(player->healingBuffTurns == 0) {
+			player->healingBuff = 0;
+		}
+	}
 }
 
 static bool requireTurn(player* player) {
@@ -204,19 +212,38 @@ ActionResult playerUseItem(player* player, int slot) {
 
 	Items *item = &player->playerItems[slot];
 	int amount = item->healingItem.healingAmount;
+	if(amount == 0 && item->buffingItem.healingBuff > 0 &&
+	   item->buffingItem.damageBuff == 0 && item->buffingItem.duration > 0) {
+		int buffAmount = item->buffingItem.healingBuff;
+		int duration = item->buffingItem.duration;
+		printf("You used %s. Healing is increased by %d for %d turns.\n",
+		       item->name, buffAmount, duration);
+		player->playerItems[slot] = placeholderItem;
+		displayPlayerStatus(player);
+		endPlayerTurn(player);
+		player->healingBuff = buffAmount;
+		player->healingBuffTurns = duration;
+		return ACTION_DONE;
+	}
+
 	if(amount == 0) {
 		printf("%s can't be used right now.\n" , item->name);
 		return ACTION_NOT_ALLOWED;
 	}
 
+	int effectiveAmount = amount;
+	if(amount > 0 && player->healingBuffTurns > 0) {
+		effectiveAmount += player->healingBuff;
+	}
+
 	printf("You used %s. ", item->name);
-	if(amount > 0) {
-		printf("You recovered %d HP. \n", amount);
+	if(effectiveAmount > 0) {
+		printf("You recovered %d HP. \n", effectiveAmount);
 	} else {
-	  printf("You lost %d HP.\n", -amount);
+	  printf("You lost %d HP.\n", -effectiveAmount);
       }
 
-	player->playerHealth += amount;
+	player->playerHealth += effectiveAmount;
 	if(player->playerHealth < 0) {
 		player->playerHealth = 0;
 	}
