@@ -15,6 +15,8 @@
 #include "Items.h"
 #include "enemy.h"
 #include "miniaudio.h"
+#include <stdlib.h>
+#include <time.h>
 
 //Stats of enemy. Please change the values if needed.
 #define ENEMY_HEALTH 60
@@ -22,8 +24,35 @@
 
 //Makes the enemy appear to the player, giving vital information such as its health, total health, enemy name and enemy type.
 static void spawnEnemy(Enemy *enemy) {
-	*enemy = (Enemy){ .name = "James", .health = ENEMY_HEALTH, .maxHealth = ENEMY_HEALTH, .damage = ENEMY_DAMAGE, .type = "Grunt" };
-	printf("%s the %s appears! (HP %d/%d)\n" , getName(enemy), getType(enemy), getHealth(enemy), enemy->maxHealth);
+	static Enemy enemyChoiceList[] = {
+        {
+            .name = "Dragon", 
+            .spawnSound = "SoundClips/dffdv-monster-warrior-roar-195877.mp3",
+            .health = 60, 
+            .maxHealth = 60, 
+            .damage = 20, 
+            .type = "Grunt",
+            .asciiArt = "AsciiGrapics/dragon.txt"
+        }, 
+        {
+            .name = "Werewolf", 
+            .spawnSound = "SoundClips/placeholder_werewolf.mp3",
+            .health = 45,
+            .maxHealth = 45, 
+            .damage = 10, 
+            .type = "Grunt",
+            .asciiArt = "AsciiGrapics/werewolf.txt"
+        }
+    };
+
+    int c = rand() % (int)(sizeof(enemyChoiceList) / sizeof(enemyChoiceList[0]));
+    *enemy = enemyChoiceList[c];
+
+    if (enemy->spawnSound != NULL && !playSound(enemy->spawnSound)) {
+        fprintf(stderr, "Could not play enemy sound: %s\n", enemy->spawnSound);
+    }
+
+    printf("%s the %s appears! (HP %d/%d)\n", getName(enemy), getType(enemy), getHealth(enemy), enemy->maxHealth);
 }
 
 //Used to clear the input line whenever a bad number is typed by the user.
@@ -117,25 +146,27 @@ static bool handleFightInput(char key, player *player, Enemy *enemy) {
 int main()
 {
     char key;
+    srand((unsigned int)time(NULL));
     //Starts game audio.
     initializeAudio();
-    
-    //Initializes UI elements that ought to be present when the game launches
-    //Initializes the player with its default values. Also creates an array that serves as the items the player currently has.
-    //Initializes the dungeon object and prints it out in standard output.
+
     UIGameStart();
     player p1;
     playerDefaultConfiguration(&p1);
+    Enemy currentEnemy = {0};
     initializeDungeon();
-    printDungeon();
-    
+    printDungeon(&currentEnemy);
+
     //Creates an enemy object, which refers to the current enemy the player is fighting
     //gameOver is used to indicate whether the player has been defeated or not
-    Enemy currentEnemy;
     bool gameOver = false;
     
     
-    while (scanf(" %c", &key) == 1 && key !='Q') {
+    while (scanf(" %c", &key) == 1 && key != 'Q') {
+          if (gameOver) {
+              continue;
+          }
+
           if(!fightingEnemy) {
 		  playerControl(key, &p1);   //If player is not engaged in battle, then the player interacts with program so they can move around the dungeon
 		  if(fightingEnemy) {
@@ -147,14 +178,13 @@ int main()
 	    }
 
 	  if(!gameOver) {
-		printDungeon();  //If the player is victorous in the battle, the program will reprint the dungeon.
-	   } else{
-        printf("Enter Q to quit.\n");  //If the player is defeated, the program will print out a game over message and prompt the user to quit the game.
+		printDungeon(&currentEnemy);  //If the player is victorous in the battle, the program will reprint the dungeon.
+	  } else {
+        printf("Enter Q to quit.\n");
         playAudio("SoundClips/music_box_defeated.wav");
-       }
+      }
     }
     
-    // //Stops game audio, put everything else above this line
-    // shutdownAudio();
+    shutdownAudio();
     return 0;
 }

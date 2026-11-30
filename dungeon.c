@@ -42,7 +42,14 @@ void playAudio(const char *filename) {
     }
 }
 
-void printAsciiArt(char *filename) {
+bool playSound(const char *filename) {
+  if (!audioReady || filename == NULL) {
+    return false;
+  }
+  return ma_engine_play_sound(&engine, filename, NULL) == MA_SUCCESS;
+}
+
+void printAsciiArt(const char *filename) {
     FILE *file = fopen(filename, "r");
     if (file == NULL) {
         printf("Error opening file: %s\n", filename);
@@ -169,17 +176,21 @@ dungeon_platform[10][6] = item;
 }
 
 
-void printDungeon(void){
+void printDungeon(const Enemy *enemy){
     
     printf("\n");
     
     if (fightingEnemy){
-        printAsciiArt("AsciiGrapics/dragon.txt");
+        if (enemy != NULL && enemy->asciiArt != NULL) {
+            printAsciiArt(enemy->asciiArt);
+        }
         printf("------------------------\n");
-        printf("What will you do?\n");
-        printf("1. Attack\n");
-        printf("2. Use Item\n");
-        printf("Enter Q to quit\n");
+        printf("Make your move?\n");
+        printf(">> 1. Attack\n");
+        printf(">> 2. Use Item\n");
+        printf(">> Enter Q to quit\n");
+    //----------------------------------------------------------------------------
+
     
     } else {
     for (int r = 0; r < 12; r++){
@@ -215,6 +226,7 @@ void playerControl(char key, player *p1){
     
     //Player movement here (Centered) 
     //&& dungeon_platform[tempRow][tempCol] != 'e' removed to allow player to encounter enemy
+
     if (dungeon_platform[tempRow][tempCol] != '#' && !fightingEnemy){
          //Play sound effect for item collection
         if (dungeon_platform[tempRow][tempCol] == '$'){
@@ -223,14 +235,12 @@ void playerControl(char key, player *p1){
             Items item = getRandomItem();
             printf("\n!!Collected an item: %s!!\n", item.name);
             addPlayerItem(p1, item);
+
         } else if (dungeon_platform[tempRow][tempCol] == 'e'){
             //player encounters an enemy
             playAudio("SoundClips/weapon_pick_up.wav");
             printf("\n!!Encountered an enemy!!\n");
             fightingEnemy = true;
-            Enemy grunt = {.name = "James", .health = 0, .damage = 4, .type="Grunt"};
-            
-            
         } else {
             //play movement sound effect different for direction
             if(key == 'W' || key == 'w'){
@@ -261,7 +271,7 @@ void playerControl(char key, player *p1){
 }
 
 void UIGameStart(void){
-    
+    ma_engine_play_sound(&engine, "SoundClips/harpsichord_inn.wav", NULL);
     printf("Welcome to ASCII DUNGEON!\n");
     printf("Instructions:\n");
     printf("Use W A S D keys to move your character through the dungeon (Marked by P)\n");
@@ -271,7 +281,7 @@ void UIGameStart(void){
     printf("Good luck and have fun!\n");
     printf("Enter S to start the game...\n");
     char key;
-    while(scanf(" %c", &key) == 1 && key != 'S') {
-        UIGameStart();
+    while (scanf(" %c", &key) == 1 && key != 'S' && key != 's') {
+        printf("Enter S to start the game...\n");
     }
 }
