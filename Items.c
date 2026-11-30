@@ -70,7 +70,7 @@ void randomWeaponName(int weaponType, char *out, size_t size)
 }
 
 
-
+// Get a random weapon
 Items getRandomWeapon()
 {
     int choice = rand() % 2;
@@ -79,22 +79,11 @@ Items getRandomWeapon()
     Items newItem = {newWeapon, {}, {}, ""};
     randomWeaponName(choice, newItem.name, sizeof(newItem.name));
 
-    if (choice == 0)
-    {
-        return newItem;
-    }
-
-    if (choice == 1)
-    {
-        Weapon newWeapon = {choice, rand() % 20 + 10, rand() % 2, rand() % 10, false, 0};
-        Items newItem = {newWeapon, {}, {}, ""};
-        randomWeaponName(choice, newItem.name, sizeof(newItem.name));
-        return newItem;
-    }
-
     return newItem;
 }
 
+
+// Get a random healing item from a pool
 Items getRandomHealingItem()
 {
     int choice = rand() % 5;
@@ -102,15 +91,17 @@ Items getRandomHealingItem()
     // List of healing items
     Items healingItems[5] = {
         {{}, {false, 20, 1}, {}, "Fizzy Pop"},            // Fizzy Pop
-        {{}, {true, 5, 5}, {}, "Suspicious Slop"},        // Suspicious Slop
+        {{}, {true, 10, 5}, {}, "Suspicious Slop"},        // Suspicious Slop
         {{}, {false, 50, 1}, {},  "Gummy Bears"},         // Gummy Bears
-        {{}, {true, -10, 3}, {}, "Radioactive Sludge"},   // Radioactive Sludge
-        {{}, {false, 30, 1}, {}, "Stale Crackers"}        // Stale Crackers
+        {{}, {true, 10, 3}, {}, "Radioactive Sludge"},   // Radioactive Sludge
+        {{}, {false, 25, 1}, {}, "Stale Crackers"}        // Stale Crackers
     };
 
     return healingItems[choice];
 }
 
+
+// Get a random buffing item from a pool
 Items getRandomBuffingItem()
 {
     int choice = rand() % 5;
@@ -126,7 +117,8 @@ Items getRandomBuffingItem()
     return buffingItems[choice];
 }
 
-// get random item for character SUBJECT TO CHANGE
+
+// Get random item for character
 Items getRandomItem()
 {
     int choice = rand() % 3;        // MODIFY THIS TO CHANGE DROP CHANCES
