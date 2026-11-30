@@ -159,7 +159,7 @@ int main()
     bool gameOver = false;
     
     
-    while (scanf(" %c", &key) == 1 && key != 'Q') {
+    while (scanf(" %c", &key) == 1 && key != 'Q' && key != 'q') {
           if (gameOver) {
               continue;
           }
