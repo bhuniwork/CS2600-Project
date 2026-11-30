@@ -108,10 +108,10 @@ Items getRandomBuffingItem()
 
     Items buffingItems[5] = {
         {{}, {}, {1, 0, 30, 3}, "HealUp"},            // HealUp
-        {{}, {}, {2, 0.5, 0, 2}, "Punchdown Punch"},  // Punchdown Punch
+        {{}, {}, {2, 1.5, 0, 2}, "Punchdown Punch"},  // Punchdown Punch
         {{}, {}, {1, 10, 10, 3}, "Envigor-Aid"},      // Envigor-Aid
-        {{}, {}, {2, 0, 0.25, 5}, "Herbal Salve"},    // Herbal Salve
-        {{}, {}, {2, 0.2, 0.2, 4}, "Ranch"}           // Ranch
+        {{}, {}, {2, 0, 1.25, 5}, "Herbal Salve"},    // Herbal Salve
+        {{}, {}, {2, 1.2, 1.2, 4}, "Ranch"}           // Ranch
     };
 
     return buffingItems[choice];
