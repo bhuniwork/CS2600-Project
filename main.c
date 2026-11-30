@@ -28,19 +28,19 @@ static void spawnEnemy(Enemy *enemy) {
         {
             .name = "Dragon", 
             .spawnSound = "SoundClips/dffdv-monster-warrior-roar-195877.mp3",
-            .health = 60, 
-            .maxHealth = 60, 
+            .health = 100, 
+            .maxHealth = 100, 
             .damage = 20, 
             .type = "Grunt",
             .asciiArt = "AsciiGrapics/dragon.txt"
         }, 
         {
             .name = "Werewolf", 
-            .spawnSound = "SoundClips/placeholder_werewolf.mp3",
-            .health = 45,
-            .maxHealth = 45, 
+            .spawnSound = "SoundClips/jetsetjack-werewolf-howl-437495.mp3",
+            .health = 100,
+            .maxHealth = 100, 
             .damage = 10, 
-            .type = "Grunt",
+            .type = "Feral",
             .asciiArt = "AsciiGrapics/werewolf.txt"
         }
     };
@@ -168,7 +168,13 @@ int main()
           }
 
           if(!fightingEnemy) {
-		  playerControl(key, &p1);   //If player is not engaged in battle, then the player interacts with program so they can move around the dungeon
+		  
+          if(playerControl(key, &p1)){
+            printDungeon(&currentEnemy);
+            printf("\nCongrats! You escaped the dungeon!\nThank you for playing, -Group 2");
+
+            break;
+          }   //If player is not engaged in battle, then the player interacts with program so they can move around the dungeon
 		  if(fightingEnemy) {
 			  spawnEnemy(&currentEnemy);  //If the player encounters an enemy, then the program spawns the enemy and begins the player's first turn.
 			  startPlayerTurn(&p1);

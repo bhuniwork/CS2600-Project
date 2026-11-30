@@ -20,6 +20,7 @@ Group 2:
 static ma_engine engine;
 static bool audioReady = false;
 
+// Dungeon.c, implementation by Chloe.L
 int x = 0;
 int y = 0;
 
@@ -94,10 +95,6 @@ void initializeDungeon(void){
         char playerChar = 'P'; 
         char enemy = 'e';
         char item = '$';
-        
-    
-        //char enemies_bosses[3][10] = {"G3CK13","D0NC1C","K31THL3Y"}; //bosses holds 3 bosses, up to 10 characters characters MAX
-        //char enemies_Boss = 'B';
         
 
         //initialize the blank 2d array
@@ -207,7 +204,7 @@ void printDungeon(const Enemy *enemy){
 }
 
 
-void playerControl(char key, player *p1){
+bool playerControl(char key, player *p1){
     
     int tempRow = playerX;
     int tempCol = playerY;
@@ -221,7 +218,12 @@ void playerControl(char key, player *p1){
     } else if (key == 'D' || key == 'd'){
         tempCol++;
     } else {
-        return;
+        printf("\nInvalid key. Use W, A, S, or D to move.\n");
+        return false;
+    }
+
+    if (tempRow < 0 || tempRow >= 12 || tempCol < 0 || tempCol >= 12) {
+        return false;
     }
     
     //Player movement here (Centered) 
@@ -259,6 +261,10 @@ void playerControl(char key, player *p1){
         playerY = tempCol;
         dungeon_platform[playerX][playerY] = 'P';
        
+        if (playerX == 10 && playerY == 11){
+            dungeon_platform[playerX][playerY] = '.';
+            return true;
+        }
         
 
     } else if (dungeon_platform[tempRow][tempCol] == '#'){
@@ -268,6 +274,7 @@ void playerControl(char key, player *p1){
         
     }
 
+    return false;
 }
 
 void UIGameStart(void){
