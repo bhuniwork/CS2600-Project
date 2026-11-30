@@ -48,6 +48,12 @@ typedef struct
 
 void randomWeaponName(int weaponType, char *out, size_t size);
 
+Items getRandomWeapon();
+
+Items getRandomHealingItem();
+
+Items getRandomBuffingItem();
+
 Items getRandomItem();
 
 #endif
